@@ -29,7 +29,7 @@ export function Hero() {
         transition={{ duration: 0.6, ease: easeOut }}
         className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-2xl bg-surface px-3.5 py-2 text-[0.82rem] text-slate ring-1 ring-ink/10 sm:rounded-full sm:px-4 sm:text-[0.95rem]"
       >
-        <span className="font-medium text-ink">{event.dateLabel}</span>
+        <span className="font-small text-ink">{event.dateLabel}</span>
         <span aria-hidden className="size-1.5 rounded-full bg-sarson" />
         <span>{event.venue}</span>
       </motion.p>
