@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/* ---------- Colour themes ----------
+   Components only use the Tailwind tokens below (bg-paper, text-ink, bg-field…),
+   which point at these variables, so switching data-theme on <html> recolours everything.
+   field  = deep field green (primary)      sarson = mustard yellow (accent)
+   dark   = text that sits on mustard; stays dark in both themes
+   blue   = registration call-to-action only */
+
+:root,
+[data-theme="light"] {
+  --paper: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #1b1c17;
+  /* --field: #2f5d3a; */
+  --field: #00555a; 
+  --sarson: #e9b517;
+  --mist: #d9d8cc;
+  --slate: #5f6156;
+  --dark: #1b1c17;
+  --blue: #2b45d4; /* used only for the registration call-to-action */
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #171814;
+  --surface: #22241e;
+  --ink: #eeede6;
+  /* --field: #3f7d50; */
+  --field: #00555a;
+  --sarson: #f0c230;
+  --mist: #3b3d34;
+  --slate: #a9ab9e;
+  --dark: #1b1c17;
+  --blue: #3550e0;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-field: var(--field);
+  --color-sarson: var(--sarson);
+  --color-mist: var(--mist);
+  --color-slate: var(--slate);
+  --color-dark: var(--dark);
+  --color-blue: var(--blue);
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- Page width ----------
+   One container for the whole site. Every section, the menu bar and the footer use `page-wrap`,
+   so content lines up on the same left and right edges on every page.
+   --site-max is the widest the content gets; --gutter is the side padding. */
+:root {
+  --site-max: 80rem;
+  --gutter: 1.25rem;
+}
+@media (width >= 40rem) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+@utility page-wrap {
+  width: 100%;
+  max-width: var(--site-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+/* Full-screen layers (curtain, loader, mobile menu) whose text should sit on the content edges */
+@utility page-inset {
+  padding-inline: max(var(--gutter), calc((100% - var(--site-max)) / 2 + var(--gutter)));
+}
+/* For things that run edge to edge but should start on the content edge (e.g. the sliding schedule) */
+@utility page-inset-left {
+  padding-left: max(var(--gutter), calc((100% - var(--site-max)) / 2 + var(--gutter)));
+}
+
+html {
+  overflow-x: clip; /* second guard against sideways scrolling on phones */
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  overflow-x: clip;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-sarson);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-field);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.dot-grid {
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--color-ink) 14%, transparent) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* ---------- Loaders ---------- */
+/* Return visits in the same session: hide the intro loader before first paint (set in <head>). */
+html[data-skip-loader] #site-loader {
+  display: none;
+}
+
+/* Shimmering placeholder for content that's still loading */
+.skeleton {
+  background: linear-gradient(
+    100deg,
+    color-mix(in oklab, var(--color-ink) 7%, transparent) 30%,
+    color-mix(in oklab, var(--color-ink) 14%, transparent) 50%,
+    color-mix(in oklab, var(--color-ink) 7%, transparent) 70%
+  );
+  background-size: 300% 100%;
+  animation: skeleton 1.6s ease-in-out infinite;
+}
+@keyframes skeleton {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Theme switch: circular reveal (driven from ThemeSwitcher.tsx) ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
